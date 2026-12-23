@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>BNVA loja demo</title>
+<meta name="claude:search" content="Demonstração de loja de moda da BNVA, em português. A pessoa vê a Assinatura Tee, escolhe cor e tamanho, abre a sacola e lê entrega e trocas. Visual editorial em verde profundo, marfim e areia, com fotografia de fim de tarde. Protótipo de e-commerce, storefront, landing page de produto.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Assinatura Tee, a peça de lançamento da BNVA. Camiseta com o logotipo bordado na lateral.">
+<link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+  <a class="logo" href="#inicio" aria-label="BNVA, início">BNVA</a>
+  <nav aria-label="Principal">
+    <a href="#assinatura">Assinatura</a>
+    <a href="#universo">Universo</a>
+    <a href="#circle">Circle</a>
+  </nav>
+  <button type="button" id="abrir-sacola" class="sacola-btn" aria-haspopup="dialog">Sacola <span id="qtd-topo">0</span></button>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+<div data-view="inicio">
+  <section class="hero">
+    <div class="hero-texto">
+      <h1>Uma expressão contemporânea do Brasil</h1>
+      <p>Assinatura Tee, a peça de lançamento da casa. O nome vai bordado na lateral, onde só repara quem chega perto.</p>
+      <a class="btn claro" href="#assinatura">Escolher a minha</a>
+      <p class="preco-hero">R$ 900, em pré-venda</p>
+    </div>
+    <img class="hero-foto" src="img/modelo-preto-1280.webp" srcset="img/modelo-preto-640.webp 640w, img/modelo-preto-1280.webp 1280w" sizes="(max-width:760px) 100vw, 55vw" width="1280" height="1707" fetchpriority="high" alt="Homem com a Assinatura Tee preta, diante de uma parede ocre e terracota">
+  </section>
+
+  <section class="cores" aria-labelledby="t-cores">
+    <h2 id="t-cores">Duas cores, um bordado</h2>
+    <div class="cores-grade">
+      <a class="cor" href="#assinatura" data-ir-cor="preto">
+        <img src="img/detalhe-preto-1280.webp" srcset="img/detalhe-preto-640.webp 640w, img/detalhe-preto-1280.webp 1280w" sizes="(max-width:760px) 100vw, 58vw" width="1280" height="1280" loading="lazy" alt="Logotipo BNVA bordado em dourado sobre malha preta">
+        <span>Preto e Gold</span>
+      </a>
+      <a class="cor" href="#assinatura" data-ir-cor="branco">
+        <img src="img/modelo-branco-1280.webp" srcset="img/modelo-branco-640.webp 640w, img/modelo-branco-1280.webp 1280w" sizes="(max-width:760px) 100vw, 42vw" width="1280" height="1707" loading="lazy" alt="Homem com a Assinatura Tee branca, bordado azul na lateral">
+        <span>Branco e Azul</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="universo" id="universo" aria-labelledby="t-uni">
+    <div class="capa"><img id="capa" src="img/ipanema-1280.webp" width="1280" height="1600" loading="lazy" alt="Homem de costas em uma varanda, olhando a praia de Ipanema ao entardecer"></div>
+    <div class="faixas">
+      <h2 id="t-uni">Lado B</h2>
+      <p>O mundo que a peça habita, em quatro faixas.</p>
+      <ul id="lista-faixas"></ul>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <p>O brilho âmbar dos trópicos encontra as linhas limpas do refinamento.</p>
+    <a href="#assinatura">Conhecer a Assinatura Tee</a>
+  </section>
+
+  <section class="circle" id="circle" aria-labelledby="t-circle">
+    <div>
+      <h2 id="t-circle">BNVA Circle</h2>
+      <p>Um grupo privado. Quem entra sabe dos lançamentos antes e recebe convite para os eventos da casa.</p>
+    </div>
+    <form id="form-circle" novalidate>
+      <label for="email">Seu e-mail</label>
+      <div class="linha"><input id="email" name="email" type="email" autocomplete="email" placeholder="nome@exemplo.com" required aria-describedby="msg-circle"><button class="btn" type="submit">Pedir convite</button></div>
+      <p id="msg-circle" role="status"></p>
+    </form>
+  </section>
+</div>
+
+<div data-view="assinatura" hidden>
+  <section class="pdp" aria-labelledby="t-pdp">
+    <div class="galeria" id="galeria" role="group" aria-label="Fotos do produto"></div>
+    <div class="compra">
+      <h1 id="t-pdp">Assinatura Tee</h1>
+      <p class="preco">R$ 900,00</p>
+      <p id="descricao"></p>
+      <form id="form-compra">
+        <fieldset><legend>Cor: <span id="nome-cor">Preto e Gold</span></legend>
+          <div class="opcoes" id="op-cor">
+            <label class="amostra"><input type="radio" id="cor-preto" name="cor" value="preto" checked><span><i style="background:#111;border-color:#B89A6A"></i>Preto e Gold</span></label>
+            <label class="amostra"><input type="radio" id="cor-branco" name="cor" value="branco"><span><i style="background:#fff;border-color:#26449b"></i>Branco e Azul</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="campo-tam" aria-describedby="erro-tam"><legend>Tamanho</legend>
+          <div class="opcoes tam">
+            <label><input type="radio" id="tam-p" name="tam" value="P"><span>P</span></label>
+            <label><input type="radio" id="tam-m" name="tam" value="M"><span>M</span></label>
+            <label><input type="radio" id="tam-g" name="tam" value="G"><span>G</span></label>
+            <label><input type="radio" id="tam-gg" name="tam" value="GG"><span>GG</span></label>
+          </div>
+          <p class="erro" id="erro-tam" role="alert"></p>
+        </fieldset>
+        <button class="btn cheio" type="submit" id="comprar">Adicionar à sacola</button>
+      </form>
+      <p class="prazo">Peça em pré-venda. A data de envio aparece aqui, antes do pagamento, assim que a produção for confirmada.</p>
+      <details open><summary>Caimento e medidas</summary><p>Corte reto, ombro na medida, comprimento clássico. Entre dois tamanhos, prefira o menor.</p><p>A tabela em centímetros entra aqui com as medidas da peça final.</p></details>
+      <details><summary>Composição e cuidado</summary><p>Malha 100% algodão penteado de fibra longa, 220 g/m². Gola dupla em ribana.</p><p>Lavar do avesso, à mão ou em ciclo delicado a frio. Secar à sombra. Não passar sobre o bordado.</p></details>
+      <details><summary>Entrega e trocas</summary><p>Frete de R$ 22 para todo o Brasil. Você tem 7 dias corridos após receber para desistir da compra, e a devolução é por nossa conta.</p><p><a href="#atendimento">Ver a política completa</a></p></details>
+    </div>
+  </section>
+  <section class="cena">
+    <img src="img/angra-1280.webp" srcset="img/angra-640.webp 640w, img/angra-1280.webp 1280w" sizes="(max-width:760px) 100vw, 50vw" width="1280" height="1600" loading="lazy" alt="Bandeira do Brasil na popa de um barco, sol baixo sobre o mar e montanhas">
+    <div><h2>Feita para o fim de tarde</h2><p>Costa, arquitetura e cultura: a atmosfera para a qual a peça foi feita.</p></div>
+  </section>
+  <div class="barra" id="barra" hidden><div><strong>Assinatura Tee</strong><span id="barra-info">Preto e Gold, R$ 900</span></div><button type="button" class="btn claro" id="barra-btn">Escolher tamanho</button></div>
+</div>
+
+<div data-view="atendimento" hidden>
+  <section class="atend">
+    <h1>Entrega, trocas e contato</h1>
+    <div class="atend-grade">
+      <div><h2>Entrega</h2><p>Enviamos por Correios ou transportadora para todo o Brasil, com frete de R$ 22. O prazo é contado a partir da data de envio informada na página da peça.</p></div>
+      <div><h2>Desistência em 7 dias</h2><p>Você pode desistir da compra em até 7 dias corridos após o recebimento. Devolvemos o valor pago, incluindo o frete, e a postagem de volta é por nossa conta.</p></div>
+      <div><h2>Troca de tamanho</h2><p>Escreva com o número do pedido e o tamanho que prefere. A peça deve voltar sem uso, com etiquetas e embalagem originais.</p></div>
+      <div><h2>Pagamento</h2><p>Pix, cartão de crédito e boleto.</p></div>
+      <div><h2>Contato</h2><p>O canal de atendimento entra aqui na versão final.</p></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <p class="logo-rodape">BNVA</p>
+  <p>House of Bossa Nova</p>
+  <nav aria-label="Rodapé"><a href="#assinatura">Assinatura Tee</a><a href="#universo">Universo</a><a href="#circle">Circle</a><a href="#atendimento">Entrega e trocas</a></nav>
+  <p class="nota">Site de demonstração: nenhum pedido ou e-mail é enviado. Tamanhos, prazos e política de trocas são proposta. Razão social, CNPJ e endereço entram aqui na versão final.</p>
+</footer>
+
+<dialog id="sacola" aria-labelledby="t-sacola">
+  <div class="sacola-topo"><h2 id="t-sacola">Sacola</h2><button type="button" id="fechar-sacola">Fechar</button></div>
+  <ul id="itens"></ul>
+  <p id="vazia">Sua sacola está vazia. <a href="#assinatura" data-fecha>Ver a Assinatura Tee</a></p>
+  <div id="resumo"><p><span>Subtotal</span><strong id="subtotal"></strong></p><p class="frete">Frete de R$ 22 para todo o Brasil, somado na finalização.</p><button type="button" class="btn cheio" id="finalizar">Finalizar compra</button><p id="msg-fim" role="status"></p></div>
+</dialog>
+<script src="js/site.js"></script>
+</body>
+</html>
